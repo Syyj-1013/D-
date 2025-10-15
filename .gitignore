@@ -1,0 +1,16 @@
+# Node & tooling
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Vercel
+.vercel/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build/preview
+dist/
+.cache/
+*.log

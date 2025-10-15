@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小红书AI图片解读生成器</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/card-templates.css">
+    <link rel="stylesheet" href="css/text-customization.css">
+    <!-- Cropper.js 用于手动裁剪 -->
+    <link rel="stylesheet" href="https://unpkg.com/cropperjs@1.5.13/dist/cropper.min.css">
+</head>
+<body>
+    <!-- 页面头部 -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">小红书AI图片解读生成器</h1>
+            <p class="subtitle">让数字绘画变成精美的小红书分享卡片</p>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 步骤指示器 -->
+            <div class="steps-indicator">
+                <div class="step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-text">上传图片</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-text">AI分析</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-text">生成卡片</span>
+                </div>
+                <div class="step" data-step="4">
+                    <span class="step-number">4</span>
+                    <span class="step-text">导出分享</span>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 第一步：图片上传 -->
+                <div class="step-content active" id="step-1">
+                    <div class="upload-section">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-placeholder">
+                                <svg class="upload-icon" viewBox="0 0 24 24" width="48" height="48">
+                                    <path fill="currentColor" d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                                </svg>
+                                <h3>上传你的数字绘画</h3>
+                                <p>支持 JPG、PNG、WebP 格式，最大 10MB</p>
+                                <button class="upload-btn" id="uploadBtn">选择图片</button>
+                                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                            </div>
+                            <div class="upload-preview" id="uploadPreview" style="display: none;">
+                                <img id="previewImage" src="" alt="预览图片">
+                                <div class="preview-actions">
+                                    <button class="btn-secondary" id="changeImageBtn">更换图片</button>
+                                    <button class="btn-primary" id="analyzeBtn">开始分析</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二步：AI分析 -->
+                <div class="step-content" id="step-2">
+                    <div class="analysis-section">
+                        <div class="analysis-progress">
+                            <div class="progress-circle">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle class="progress-ring-circle" stroke="currentColor" stroke-width="4" fill="transparent" r="52" cx="60" cy="60"/>
+                                </svg>
+                                <div class="progress-text">
+                                    <span class="progress-percentage">0%</span>
+                                    <span class="progress-label">分析中...</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="analysis-steps">
+                            <div class="analysis-step">
+                                <span class="step-icon">🎨</span>
+                                <span class="step-name">艺术风格识别</span>
+                                <span class="step-status">等待中</span>
+                            </div>
+                            <div class="analysis-step">
+                                <span class="step-icon">🌈</span>
+                                <span class="step-name">色彩构图分析</span>
+                                <span class="step-status">等待中</span>
+                            </div>
+                            <div class="analysis-step">
+                                <span class="step-icon">💭</span>
+                                <span class="step-name">情感意境解读</span>
+                                <span class="step-status">等待中</span>
+                            </div>
+                            <div class="analysis-step">
+                                <span class="step-icon">🏷️</span>
+                                <span class="step-name">智能标签生成</span>
+                                <span class="step-status">等待中</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第三步：生成卡片 -->
+                <div class="step-content" id="step-3">
+                    <div class="card-generation-section">
+                        <div class="analysis-results">
+                            <h3>AI分析结果</h3>
+                            <div class="result-tabs">
+                                <button class="tab-btn active" data-tab="aesthetic">审美解读</button>
+                                <button class="tab-btn" data-tab="style">风格分析</button>
+                                <button class="tab-btn" data-tab="tags">智能标签</button>
+                            </div>
+                            <div class="tab-content active" id="aesthetic-tab">
+                                <div class="analysis-header">
+                                    <h4>审美解读</h4>
+                                    <button class="edit-btn" data-type="aesthetic">编辑</button>
+                                </div>
+                                <div class="aesthetic-analysis">
+                                    <div class="analysis-display" id="aestheticDisplay">
+                                        <p id="aestheticText">AI正在为你生成专业的审美解读...</p>
+                                    </div>
+                                    <div class="analysis-editor" id="aestheticEditor" style="display: none;">
+                                        <textarea id="aestheticTextarea" rows="6"></textarea>
+                                        <div class="edit-actions">
+                                            <button class="save-btn" data-type="aesthetic">保存</button>
+                                            <button class="cancel-btn" data-type="aesthetic">取消</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-content" id="style-tab">
+                                <div class="analysis-header">
+                                    <h4>风格分析</h4>
+                                    <button class="edit-btn" data-type="style">编辑</button>
+                                </div>
+                                <div class="style-analysis">
+                                    <div class="analysis-display" id="styleDisplay">
+                                        <p id="styleText">分析画作的艺术风格和技法特点...</p>
+                                    </div>
+                                    <div class="analysis-editor" id="styleEditor" style="display: none;">
+                                        <textarea id="styleTextarea" rows="6"></textarea>
+                                        <div class="edit-actions">
+                                            <button class="save-btn" data-type="style">保存</button>
+                                            <button class="cancel-btn" data-type="style">取消</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-content" id="tags-tab">
+                                <div class="analysis-header">
+                                    <h4>智能标签</h4>
+                                    <button class="edit-btn" data-type="tags">编辑</button>
+                                </div>
+                                <div class="tags-analysis">
+                                    <div class="analysis-display" id="tagsDisplay">
+                                        <div class="tags-container" id="tagsContainer">
+                                            <!-- 标签将在这里动态生成 -->
+                                        </div>
+                                    </div>
+                                    <div class="analysis-editor" id="tagsEditor" style="display: none;">
+                                        <textarea id="tagsTextarea" rows="4" placeholder="请输入标签，用逗号分隔"></textarea>
+                                        <div class="edit-actions">
+                                            <button class="save-btn" data-type="tags">保存</button>
+                                            <button class="cancel-btn" data-type="tags">取消</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-generation">
+                            <h3>选择卡片模板</h3>
+                            <div class="template-grid">
+                                <!-- 模板选项将通过JavaScript动态生成 -->
+                            </div>
+                            
+                            <h3>卡片预览</h3>
+                            <div class="card-preview">
+                                <div class="card-preview-container">
+                                    <!-- 卡片预览将在这里显示 -->
+                                </div>
+                            </div>
+                            
+                            <div class="export-options">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第四步：导出分享 -->
+                <div class="step-content" id="step-4">
+                    <div class="export-section">
+                        <div class="card-preview-area">
+                            <h3>最终效果</h3>
+                            <div class="final-card-preview" id="finalCardPreview">
+                                <!-- 最终卡片预览将在这里生成 -->
+                            </div>
+                            <div class="preview-button-section">
+                                <button class="btn-secondary" onclick="app.previewCard()">预览卡片</button>
+                            </div>
+                        </div>
+                        
+                        <div class="export-actions">
+                            <h3>导出选项</h3>
+                            
+                            <div class="export-buttons">
+                                <button class="btn-primary" onclick="app.downloadCard()">
+                                    📥 下载卡片
+                                </button>
+                                <button class="btn-secondary" onclick="app.shareToXiaohongshu()">
+                                    📱 分享到小红书
+                                </button>
+                            </div>
+                            
+                            <div class="generate-card-section">
+                                <button class="btn-primary generate-card-btn" onclick="app.generateCard()" id="generateCardBtn">
+                                    🎨 生成卡片
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作按钮区域 -->
+            <div class="action-buttons">
+                <button class="btn-secondary" id="prevBtn" style="display: none;">上一步</button>
+                <button class="btn-primary" id="nextBtn" style="display: none;">下一步</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 固定正方形裁剪弹窗 -->
+    <div id="cropModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3 style="margin:0 0 12px;">选择喜欢的区域进行裁剪（固定1:1）</h3>
+            <div class="cropper-container-wrap">
+                <img id="cropImage" src="" alt="裁剪图片" style="max-width:100%;">
+            </div>
+            <div class="modal-actions">
+                <button id="confirmCropBtn" class="btn-primary">确认裁剪</button>
+                <button id="cancelCropBtn" class="btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页面底部 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 小红书AI图片解读生成器 - 专为AI数字绘画爱好者打造</p>
+        </div>
+    </footer>
+
+    <!-- 加载提示 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>正在处理中，请稍候...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript文件 -->
+    <script src="https://unpkg.com/cropperjs@1.5.13/dist/cropper.min.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/volcano-api.js"></script>
+    <script src="js/image-analyzer.js"></script>
+    <script src="js/tag-generator.js"></script>
+    <script src="js/card-generator.js"></script>
+    <script src="js/text-customization.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
